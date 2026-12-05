@@ -1,3 +1,17 @@
+import streamlit as st
+
+st.set_page_config(
+        page_title='COVID-19db of Immune Cell States',
+        page_icon="./assets/logos/spartan.png",
+        initial_sidebar_state="expanded",
+        layout= 'wide'
+)
+
+# Data lives in a separate repo; download it on first start (see utils/fetch_data.py)
+from utils.fetch_data import ensure_data
+with st.spinner("Preparing data (first start only, may take a few minutes)..."):
+    ensure_data()
+
 from navigation.contact import contact_page
 from navigation.datasets import dataset_page
 from navigation.doc import doc_page
@@ -12,15 +26,8 @@ from utils.components import footer_style, footer
 from utils.dataloaders import make_datacore
 from PIL import Image
 
-import streamlit as st
 import hydralit_components as hc
 
-st.set_page_config(
-        page_title='COVID-19db of Immune Cell States',
-        page_icon="./assets/logos/spartan.png",
-        initial_sidebar_state="expanded",
-        layout= 'wide'
-)
 
 # def define_layout(max_width, padding_top='0rem', padding_right='0rem', padding_left='0rem', padding_bottom='0rem'):
 
